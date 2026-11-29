@@ -72,7 +72,7 @@ elif page == "الملف الشخصي":
         st.link_button("💬 راسلني واتساب", f"https://wa.me/{user['whatsapp_number']}")
 elif page == "👥 الأعضاء":
     st.title("👥 أعضاء الإتلاف")
-    response = supabase.table("itilaf_users").select("*").order("created_at", desc=True).execute()
+    response = supabase.table("itilaf_users").select("*").execute()
     members = response.data
     st.write(f"عدد الأعضاء: {len(members)}")
     for m in members:
