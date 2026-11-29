@@ -11,7 +11,7 @@ st.set_page_config(page_title="الائتلاف السوداني للتعليم 
 st.sidebar.title("الائتلاف السوداني للتعليم للجميع")
 st.sidebar.write("منتدى الباحثين")
 
-page = st.sidebar.radio("اذهب إلى:", ["غرفة النقاش العامة", "الملف الشخصي"])
+page = st.sidebar.selectbox("اذهب إلى:", ["غرفة النقاش العامة", "الملف الشخصي", "👥 الأعضاء"])
 
 if "user" not in st.session_state:
     st.session_state.user = None
@@ -70,3 +70,19 @@ elif page == "الملف الشخصي":
         st.rerun()
     if user.get("whatsapp_number"):
         st.link_button("💬 راسلني واتساب", f"https://wa.me/{user['whatsapp_number']}")
+elif page == "👥 الأعضاء":
+    st.title("👥 أعضاء الإتلاف")
+    response = supabase.table("itilaf_users").select("*").order("created_at", desc=True).execute()
+    members = response.data
+    st.write(f"عدد الأعضاء: {len(members)}")
+    for m in members:
+        col1, col2 = st.columns([1, 4])
+        with col1:
+            pic = m.get("photo_url") or m.get("profile_pic")
+            if pic:
+                st.image(pic, width=80)
+        with col2:
+            st.subheader(m.get("full_name") or m.get("username"))
+            st.write(f"📍 {m.get('city','')} | 🎓 {m.get('field','')}")
+            st.write(f"@{m.get('username','')}")
+        st.divider()
