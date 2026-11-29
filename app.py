@@ -13,9 +13,17 @@ st.set_page_config(page_title="الائتلاف السوداني للتعليم 
 st.sidebar.title("الائتلاف السوداني للتعليم للجميع")
 st.sidebar.write("منتدى الباحثين")
 
-# زر الواتساب - غير الرقم برقمك
-WHATSAPP_NUMBER = "249918287709" # غير ده برقمك
-st.sidebar.link_button("💬 انضم لقروب الواتساب", f"https://wa.me/{WHATSAPP_NUMBER}")
+st.write("### رقم الواتساب بتاعي")
+wa = st.text_input value=user.get("whatsapp_number") or "")
+if st.button("حفظ رقم الواتساب"):
+    supabase.table("itilaf_users").update({"whatsapp_number": wa}).eq("username", user['username']).execute()
+    st.success("تم حفظ رقمك!")
+    st.rerun()
+
+if user.get("whatsapp_number"):
+    st.link_button("💬 راسلني واتساب", f"https://wa.me/{user['whatsapp_number']}")
+
+
 
 page = st.sidebar.radio("اذهب إلى:", ["غرفة النقاش العامة", "الملف الشخصي"])
 
