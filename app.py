@@ -3,7 +3,7 @@ from supabase import create_client
 import base64
 
 URL = "https://eomipgcystqpfatohwbs.supabase.co"
-KEY = "sb_publishable_7l3LQ7uBwxdfSnuoEMxyUA_Wbx3x1r6"
+KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbWlwZ2N5c3RxcGZhdG9od2JzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjM1NTgsImV4cCI6MjExMTM5OTU1OH0.0iTdcDL8wuNGs2w2QXbc52Z0mCE3xVhnK87jjCP7vcA"
 supabase = create_client(URL, KEY)
 
 st.set_page_config(page_title="الائتلاف السوداني للتعليم للجميع", layout="wide")
