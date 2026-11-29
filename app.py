@@ -21,7 +21,7 @@ else:
 
 # --- شاشة الدخول ---
 if menu == "دخول":
-    st.markdown("<h1 style='text-align:center;'>إتلاف - للتعليم للجميع</h1>", unsafe_allow_html=True)
+    
     st.subheader("سجل حساب جديد / دخول")
     st.caption("من غير موافقة، سجل وادخل طوالي")
     username = st.text_input("اسم المستخدم")
