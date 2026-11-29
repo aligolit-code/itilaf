@@ -22,8 +22,8 @@ else:
 # --- شاشة الدخول ---
 if menu == "دخول":
     
-    st.subheader("سجل حساب جديد / دخول")
-    st.caption("من غير موافقة، سجل وادخل طوالي")
+    
+    
     username = st.text_input("اسم المستخدم")
     password = st.text_input("كلمة السر", type="password")
     c1, c2 = st.columns(2)
