@@ -6,7 +6,8 @@ SUPABASE_KEY = "sb_publishable_7l3LQ7uBwxdfSnuoEMxyUA_Wbx3x1r6"
 
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-st.set_page_config(page_title="إتلاف - للتعليم للجميع", layout="centered")
+st.markdown("<h1 style='text-align: center;'>الائتلاف السوداني للتعليم للجميع</h1>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center; font-size: 18px;'>منتدى الباحثين</p>", unsafe_allow_html=True)
 
 # --- القائمة الجانبية ---
 if "user" in st.session_state and st.session_state.user:
