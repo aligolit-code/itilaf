@@ -6,17 +6,23 @@ SUPABASE_KEY = "sb_publishable_7l3LQ7uBwxdfSnuoEMxyUA_Wbx3x1r6"
 
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-st.set_page_config(page_title="الائتلاف السوداني للتعليم للجميع", layout="wide")
+st.set_page_config(page_title="إتلاف - للتعليم للجميع", layout="centered")
 
-st.markdown("<h1 style='text-align:center; font-size:50px;'>الائتلاف السوداني للتعليم للجميع</h1>", unsafe_allow_html=True)
-st.markdown("<p style='text-align:center; font-size:18px; color:grey;'>منتدي الباحثين</p>", unsafe_allow_html=True)
+# --- القائمة الجانبية ---
+if "user" in st.session_state and st.session_state.user:
+    st.sidebar.title(f"أهلا {st.session_state.user}")
+    menu = st.sidebar.radio("القائمة", ["🏠 غرفة النقاش العامة", "👥 الأعضاء", "👤 صفحتي"])
+    if st.sidebar.button("🚪 تسجيل خروج"):
+        st.session_state.user = None
+        st.rerun()
+else:
+    menu = "دخول"
 
-if "user" not in st.session_state:
-    st.session_state.user = None
-
-if not st.session_state.user:
-    st.subheader("سجل دخول / حساب جديد")
-    st.caption("التسجيل مباشر من غير موافقة، سجل وادخل طوالي")
+# --- شاشة الدخول ---
+if menu == "دخول":
+    st.markdown("<h1 style='text-align:center;'>إتلاف - للتعليم للجميع</h1>", unsafe_allow_html=True)
+    st.subheader("سجل حساب جديد / دخول")
+    st.caption("من غير موافقة، سجل وادخل طوالي")
     username = st.text_input("اسم المستخدم")
     password = st.text_input("كلمة السر", type="password")
     c1, c2 = st.columns(2)
@@ -28,54 +34,48 @@ if not st.session_state.user:
         else:
             st.error("اسم المستخدم او كلمة السر غلط")
     if c2.button("حساب جديد"):
-        if username and password:
-            try:
-                supabase.table("itilaf_users").insert({"username": username, "password": password, "name": username}).execute()
-                st.success("اتعمل الحساب، اعمل دخول هسي - من غير موافقة")
-            except Exception as e:
-                st.error(f"الاسم ده مستخدم قبل كده")
+        supabase.table("itilaf_users").insert({"username": username, "password": password}).execute()
+        st.success("تم إنشاء حسابك، دوس دخول هسي")
     st.stop()
 
-user = st.session_state.user
-st.success(f"مرحب بيك يا {user['username']} 👋")
-if st.button("تسجيل خروج"):
-    st.session_state.user = None
-    st.rerun()
-
-tab1, tab2, tab3 = st.tabs(["👥 الأعضاء", "💬 غرفة الدردشة", "📁 ملفي"])
-
-with tab1:
-    st.subheader("أعضاء الائتلاف")
-    members = supabase.table("itilaf_users").select("*").order("id", desc=True).execute().data
-    for m in members:
-        with st.container(border=True):
-            st.write(f"**{m.get('name') or m.get('username','')}**")
-            st.write(f"@{m.get('username','')}")
-            st.caption(f"رقم العضو: {m.get('id','')}")
-
-with tab2:
-    st.subheader("غرفة دردشة الباحثين")
-    st.caption("كل الأعضاء شايفين الرسائل هنا، اكتب وارسل طوالي")
-    msgs = supabase.table("itilaf_messages").select("*").order("id", desc=True).execute().data
-    for msg in msgs:
-        with st.container(border=True):
-            st.write(f"**{msg.get('name') or msg.get('username','')}**: {msg.get('text','')}")
-    st.divider()
-    with st.form("chat_form"):
-        content = st.text_area("اكتب رسالتك...")
-        c1, c2 = st.columns([1, 4])
-        if c1.form_submit_button("إرسال"):
-            if content.strip():
-                supabase.table("itilaf_messages").insert({"name": user.get('name') or user['username'], "username": user['username'], "text": content}).execute()
-                st.rerun()
-        if c2.form_submit_button("تحديث 🔄"):
+# --- غرفة النقاش ---
+if menu == "🏠 غرفة النقاش العامة":
+    st.title("غرفة النقاش العامة")
+    msgs = supabase.table("itilaf_messages").select("*").order("id", desc=True).limit(30).execute().data
+    for m in msgs:
+        st.write(f"**{m.get('username','')}**: {m.get('message','')}")
+    msg = st.text_input("اكتب رسالتك...")
+    if st.button("إرسال"):
+        if msg:
+            supabase.table("itilaf_messages").insert({"username": st.session_state.user['username'], "message": msg}).execute()
             st.rerun()
 
-with tab3:
-    st.subheader("ملفي الشخصي")
-    st.write(f"اسم المستخدم: **{user['username']}**")
-    full_name = st.text_input("الاسم الكامل", value=user.get("name") or "")
+# --- الأعضاء ---
+elif menu == "👥 الأعضاء":
+    st.title("الأعضاء")
+    users = supabase.table("itilaf_users").select("*").execute().data
+    for u in users:
+        col1, col2 = st.columns([1, 4])
+        with col1:
+            if u.get('photo_url'):
+                st.image(u['photo_url'], width=60)
+            else:
+                st.write("👤")
+        with col2:
+            st.write(f"**{u['username']}** - {u.get('bio') or ''}")
+            if u.get('whatsapp'):
+                st.link_button(f"واتساب {u['username']}", f"https://wa.me/{u['whatsapp']}")
+
+# --- صفحتي ---
+elif menu == "👤 صفحتي":
+    st.title("صفحتي - تعديل ملفي")
+    me = supabase.table("itilaf_users").select("*").eq("username", st.session_state.user['username']).execute().data[0]
+    if me.get('photo_url'):
+        st.image(me['photo_url'], width=120)
+    photo = st.text_input("رابط صورتك", value=me.get('photo_url') or "")
+    wa = st.text_input("رقم الواتساب (مثال 249910000000)", value=me.get('whatsapp') or "")
+    bio = st.text_area("نبذة عنك", value=me.get('bio') or "")
     if st.button("حفظ ملفي"):
-        supabase.table("itilaf_users").update({"name": full_name}).eq("id", user["id"]).execute()
-        st.success("اتحفظ ملفك!")
+        supabase.table("itilaf_users").update({"photo_url": photo, "whatsapp": wa, "bio": bio}).eq("username", st.session_state.user['username']).execute()
+        st.success("تم حفظ ملفك")
         st.rerun()
