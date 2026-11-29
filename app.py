@@ -2,32 +2,17 @@ import streamlit as st
 from supabase import create_client
 import base64
 
-# --- الاتصال ---
-URL = "ضع رابط Supabase هنا"
-KEY = "ضع المفتاح هنا"
+URL = "https://eomipgcystqpfatohwbs.supabase.co"
+KEY = "sb_publishable_7l3LQ7uBwxdfSnuoEMxyUA..."
 supabase = create_client(URL, KEY)
 
 st.set_page_config(page_title="الائتلاف السوداني للتعليم للجميع", layout="wide")
 
-# --- القائمة الجانبية ---
 st.sidebar.title("الائتلاف السوداني للتعليم للجميع")
 st.sidebar.write("منتدى الباحثين")
 
-st.write("### رقم الواتساب بتاعي")
-wa = st.text_input value=user.get("whatsapp_number") or "")
-if st.button("حفظ رقم الواتساب"):
-    supabase.table("itilaf_users").update({"whatsapp_number": wa}).eq("username", user['username']).execute()
-    st.success("تم حفظ رقمك!")
-    st.rerun()
-
-if user.get("whatsapp_number"):
-    st.link_button("💬 راسلني واتساب", f"https://wa.me/{user['whatsapp_number']}")
-
-
-
 page = st.sidebar.radio("اذهب إلى:", ["غرفة النقاش العامة", "الملف الشخصي"])
 
-# --- تسجيل الدخول ---
 if "user" not in st.session_state:
     st.session_state.user = None
 
@@ -54,7 +39,6 @@ if st.sidebar.button("تسجيل خروج"):
     st.session_state.user = None
     st.rerun()
 
-# --- 1. غرفة النقاش ---
 if page == "غرفة النقاش العامة":
     st.title("غرفة النقاش العامة")
     msgs = supabase.table("itilaf_messages").select("*").order("created_at").execute()
@@ -65,21 +49,24 @@ if page == "غرفة النقاش العامة":
         supabase.table("itilaf_messages").insert({"username": user['username'], "message": new_msg}).execute()
         st.rerun()
 
-# --- 2. الملف الشخصي + رفع الصورة ---
 elif page == "الملف الشخصي":
     st.title("الملف الشخصي")
     st.write(f"**الاسم:** {user['username']}")
-    
-    # عرض الصورة لو موجودة
     if user.get("profile_pic"):
         st.image(user["profile_pic"], width=200)
-    
     st.write("### رفع الصورة الشخصية")
     uploaded = st.file_uploader("اختار صورتك", type=["jpg","png","jpeg"])
     if uploaded and st.button("حفظ الصورة"):
-        # تحويل الصورة لنص وحفظها
         b64 = base64.b64encode(uploaded.read()).decode()
         img_url = f"data:image/jpeg;base64,{b64}"
         supabase.table("itilaf_users").update({"profile_pic": img_url}).eq("username", user['username']).execute()
         st.success("تم حفظ صورتك!")
         st.rerun()
+    st.write("### رقم الواتساب بتاعي")
+    wa = st.text_input("اكتب رقمك (مثال 249912345678)", value=user.get("whatsapp_number") or "")
+    if st.button("حفظ رقم الواتساب"):
+        supabase.table("itilaf_users").update({"whatsapp_number": wa}).eq("username", user['username']).execute()
+        st.success("تم حفظ رقمك!")
+        st.rerun()
+    if user.get("whatsapp_number"):
+        st.link_button("💬 راسلني واتساب", f"https://wa.me/{user['whatsapp_number']}")
