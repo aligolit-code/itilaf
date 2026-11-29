@@ -14,7 +14,7 @@ st.sidebar.title("الائتلاف السوداني للتعليم للجميع"
 st.sidebar.write("منتدى الباحثين")
 
 # زر الواتساب - غير الرقم برقمك
-WHATSAPP_NUMBER = "249900000000" # غير ده برقمك
+WHATSAPP_NUMBER = "249918287709" # غير ده برقمك
 st.sidebar.link_button("💬 انضم لقروب الواتساب", f"https://wa.me/{WHATSAPP_NUMBER}")
 
 page = st.sidebar.radio("اذهب إلى:", ["غرفة النقاش العامة", "الملف الشخصي"])
