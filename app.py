@@ -47,7 +47,7 @@ if page == "غرفة النقاش العامة":
     new_msg = st.text_input("اكتب رسالتك...")
         if st.button("إرسال"):
             supabase.table("itilaf_messages").insert({"username": user['username'], "content": new_msg}).execute()
-            st.rerun()
+            
             
         
 
