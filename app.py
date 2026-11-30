@@ -43,10 +43,10 @@ if page == "غرفة النقاش العامة":
     st.title("غرفة النقاش العامة")
     msgs = supabase.table("itilaf_messages").select("*").order("created_at").execute()
     for m in msgs.data:
-        st.write(f"**{m['username']}:** {m['message']}")
+        st.write(f"**{m['username']}**: {m['content']}")
     new_msg = st.text_input("اكتب رسالتك...")
     if st.button("إرسال"):
-        supabase.table("itilaf_messages").insert({"username": user['username'], "message": new_msg}).execute()
+            supabase.table("itilaf_messages").insert({"username": user['username'], "content": new_msg}).execute()
         st.rerun()
 
 elif page == "الملف الشخصي":
