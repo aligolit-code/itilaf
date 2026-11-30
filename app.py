@@ -45,9 +45,11 @@ if page == "غرفة النقاش العامة":
     for m in msgs.data:
         st.write(f"**{m['username']}**: {m['content']}")
     new_msg = st.text_input("اكتب رسالتك...")
-    if st.button("إرسال"):
+        if st.button("إرسال"):
             supabase.table("itilaf_messages").insert({"username": user['username'], "content": new_msg}).execute()
-        st.rerun()
+            st.rerun()
+            
+        
 
 elif page == "الملف الشخصي":
     st.title("الملف الشخصي")
