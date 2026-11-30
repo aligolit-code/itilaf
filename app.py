@@ -85,6 +85,10 @@ elif page == "👥 الأعضاء":
                 st.image(pic, width=80)
         with col2:
             st.subheader(m.get("full_name") or m.get("username"))
+            st.write(f"المهنة: {m.get('profession','')}")
+            st.write(f"الهاتف: {m.get('whatsapp_number','')}")
+        
+            
             st.write(f"📍 {m.get('city','')} | 🎓 {m.get('field','')}")
             st.write(f"@{m.get('username','')}")
         st.divider()
