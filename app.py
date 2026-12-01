@@ -11,17 +11,18 @@ st.set_page_config(page_title="الائتلاف السوداني للتعليم 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap');
-* {font-family: 'Cairo', sans-serif; direction: rtl;}
-.stApp {background-color: #B2E8B2;}
+* {font-family: 'Cairo', sans-serif; direction: rtl; color: black !important;}
+.stApp {background-color: #8FE38F;}
+h1, h2, h3, p, label, span {color: black !important;}
 header {visibility: hidden;}
 .bravo-header {
     background: #2E9E4F;
     border-radius: 0 0 25px 25px;
     padding: 20px 18px 35px 18px;
-    color: black;
+    color: black; margin: -70px -20px 0 -20px;
 }
 .bravo-header h1 {font-size: 22px !important; font-weight: 800; margin: 0; color: black !important;}
-.bravo-header p {font-size: 14px; opacity: 0.8; margin: 2px 0 0 0;}
+.bravo-header p {font-size: 14px; color: black !important; margin: 2px 0 0 0;}
 .logo-img {
     width: 55px; height: 55px;
     border-radius: 50%;
@@ -29,22 +30,23 @@ header {visibility: hidden;}
     float: left;
     background: white;
 }
-
-    
-    
-
-    background: white; border-radius: 20px; padding: 20px;
-    margin-top: -20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center;
+.main-card {
+    background: #8FE38F !important;
+    border-radius: 20px; padding: 20px;
+    margin-top: -20px; text-align: center;
+    box-shadow: none !important;
 }
+.main-card h3, .main-card p {color: black !important;}
 div.stButton > button {
-    background: #F2F2F7 !important; border: none !important; border-radius: 18px !important;
-    height: 110px !important; font-size: 17px !important; font-weight: 700 !important; color: #1B1B4B !important;
+    background: #2E9E4F !important; border: none !important; border-radius: 18px !important;
+    height: 110px !important; font-size: 17px !important; font-weight: 700 !important; color: black !important;
 }
 .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: white;
+    position: fixed; bottom: 0; left: 0; right: 0; background: #8FE38F;
     display: flex; justify-content: space-around; padding: 12px 0;
-    border-top: 1px solid #eee; font-size: 13px; color: #888; text-align:center;
+    border-top: 1px solid #2E9E4F; font-size: 13px; color: black; text-align:center;
 }
+input {color: black !important; background: white !important;}
 </style>
 """, unsafe_allow_html=True)
 
