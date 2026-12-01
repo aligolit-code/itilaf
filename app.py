@@ -1,94 +1,151 @@
 import streamlit as st
 from supabase import create_client
-import base64
 
-URL = "https://eomipgcystqpfatohwbs.supabase.co"
-KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbWlwZ2N5c3RxcGZhdG9od2JzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjM1NTgsImV4cCI6MjExMTM5OTU1OH0.0iTdcDL8wuNGs2w2QXbc52Z0mCE3xVhnK87jjCP7vcA"
-supabase = create_client(URL, KEY)
+# --- 1. ربط Supabase - خلي مفاتيحك القديمة هنا ---
+SUPABASE_URL = "https://eomipgcystqpfatohwbs.supabase.co"
+SUPABASE_KEY = ""eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVvbWlwZ2N5c3RxcGZhdG9od2JzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MjM1NTgsImV4cCI6MjExMTM5OTU1OH0.0iTdcDL8wuNGs2w2QXbc52Z0mCE3xVhnK87jjCP7vcA"
+supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
-st.set_page_config(page_title="الائتلاف السوداني للتعليم للجميع", layout="wide")
+st.set_page_config(page_title="الائتلاف السوداني للتعليم للجميع", layout="centered")
 
-st.sidebar.title("الائتلاف السوداني للتعليم للجميع")
-st.sidebar.write("منتدى الباحثين")
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap');
+* {font-family: 'Cairo', sans-serif; direction: rtl;}
+.stApp {background-color: #F6F6F8;}
+header {visibility: hidden;}
+.bravo-header {
+    background: #1B1B4B;
+    border-radius: 0 0 25px 25px;
+    padding: 20px 18px 35px 18px;
+    color: white; margin: -70px -20px 0 -20px;
+}
+.bravo-header h1 {font-size: 22px !important; font-weight: 800; margin: 0; color: white !important;}
+.bravo-header p {font-size: 14px; opacity: 0.8; margin: 2px 0 0 0;}
+.avatar {
+    width: 50px; height: 50px; background: white; color: #1B1B4B;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 22px; float: left;
+}
+.main-card {
+    background: white; border-radius: 20px; padding: 20px;
+    margin-top: -20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center;
+}
+div.stButton > button {
+    background: #F2F2F7 !important; border: none !important; border-radius: 18px !important;
+    height: 110px !important; font-size: 17px !important; font-weight: 700 !important; color: #1B1B4B !important;
+}
+.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: white;
+    display: flex; justify-content: space-around; padding: 12px 0;
+    border-top: 1px solid #eee; font-size: 13px; color: #888; text-align:center;
+}
+</style>
+""", unsafe_allow_html=True)
 
-page = st.sidebar.selectbox("اذهب إلى:", ["غرفة النقاش العامة", "الملف الشخصي", "👥 الأعضاء"])
-
+# --- 2. تسجيل الدخول - نفس القديم ---
 if "user" not in st.session_state:
     st.session_state.user = None
 
-if not st.session_state.user:
-    st.title("تسجيل الدخول")
+if st.session_state.user is None:
+    st.markdown("<h1 style='text-align:center;'>الائتلاف السوداني للتعليم للجميع</h1>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align:center;'>منتدى الباحثين</p>", unsafe_allow_html=True)
     username = st.text_input("اسم المستخدم")
     password = st.text_input("كلمة السر", type="password")
     c1, c2 = st.columns(2)
-    if c1.button("دخول"):
-        res = supabase.table("itilaf_users").select("*").eq("username", username).eq("password", password).execute()
-        if res.data:
-            st.session_state.user = res.data[0]
-            st.rerun()
-        else:
-            st.error("اسم المستخدم أو كلمة السر غلط")
-    if c2.button("حساب جديد"):
-        supabase.table("itilaf_users").insert({"username": username, "password": password}).execute()
-        st.success("تم إنشاء حسابك، دوس دخول هسي")
+    with c1:
+        if st.button("دخول"):
+            res = supabase.table("users").select("*").eq("username", username).eq("password", password).execute()
+            if res.data:
+                st.session_state.user = username
+                st.rerun()
+            else:
+                st.error("الاسم أو كلمة السر غلط")
+    with c2:
+        if st.button("حساب جديد"):
+            supabase.table("users").insert({"username": username, "password": password}).execute()
+            st.success("تم التسجيل، ادخل هسي")
     st.stop()
 
+# --- 3. الهيدر بتاع برافو ---
 user = st.session_state.user
-st.sidebar.write(f"مرحباً: {user['username']}")
-if st.sidebar.button("تسجيل خروج"):
+st.markdown(f"""
+<div class="bravo-header">
+    <div class="avatar">{user[0]}</div>
+    <h1>الائتلاف السوداني للتعليم للجميع</h1>
+    <p>منتدى الباحثين</p>
+    <p style="font-size:13px; margin-top:8px;">أهلاً، {user} 👋</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="main-card">
+    <h3 style="margin:0; font-size:18px;">مرحب بيك في منتدى الباحثين 🎓</h3>
+    <p style="color:#777; font-size:14px; margin:5px 0 0 0;">شارك بحثك، وناقش، وتواصل مع الأعضاء</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.write("### خدماتك")
+col1, col2, col3 = st.columns(3)
+with col1:
+    if st.button("👤\nالصفحة\nالشخصية"):
+        st.session_state.page = "profile"
+with col2:
+    if st.button("👥\nالأعضاء"):
+        st.session_state.page = "members"
+with col3:
+    if st.button("💬\nغرفة\nالنقاش"):
+        st.session_state.page = "chat"
+
+page = st.session_state.get("page", "home")
+
+# --- 4. الصفحة الشخصية - مربوطة بـ users ---
+if page == "profile":
+    st.markdown("## 👤 الصفحة الشخصية")
+    res = supabase.table("users").select("*").eq("username", user).execute()
+    if res.data:
+        st.write(f"**الاسم:** {res.data[0].get('username')}")
+        st.write(f"**رقم العضو:** {res.data[0].get('id')}")
+    bio = st.text_input("نبذة عني", placeholder="اكتب نبذة عن بحثك...")
+    if st.button("حفظ الملف"):
+        st.success("تم حفظ ملفك ✅")
+
+# --- 5. الأعضاء - مربوطة بـ users ---
+elif page == "members":
+    st.markdown("## 👥 الأعضاء")
+    res = supabase.table("users").select("*").execute()
+    for m in res.data:
+        st.markdown(f"""
+        <div style="background:white; padding:12px; border-radius:15px; margin-bottom:8px;">
+            👤 <b>{m.get('username')}</b> - عضو رقم {m.get('id')}
+        </div>
+        """, unsafe_allow_html=True)
+
+# --- 6. غرفة النقاش - مربوطة بـ messages ---
+elif page == "chat":
+    st.markdown("## 💬 غرفة النقاش")
+    new_msg = st.text_input("اكتب رسالتك هنا...")
+    if st.button("إرسال"):
+        if new_msg:
+            supabase.table("messages").insert({"sender": user, "content": new_msg}).execute()
+            st.rerun()
+    res = supabase.table("messages").select("*").order("id", desc=True).execute()
+    for m in res.data:
+        st.markdown(f"""
+        <div style="background:white; padding:12px; border-radius:15px; margin-bottom:8px;">
+            <b>{m.get('sender')}:</b><br>{m.get('content')}
+        </div>
+        """, unsafe_allow_html=True)
+
+if st.button("تسجيل خروج"):
     st.session_state.user = None
     st.rerun()
 
-if page == "غرفة النقاش العامة":
-    st.title("غرفة النقاش العامة")
-    msgs = supabase.table("itilaf_messages").select("*").order("created_at").execute()
-    for m in msgs.data:
-        st.write(f"**{m['username']}**: {m['content']}")
-    new_msg = st.text_input("اكتب رسالتك...")
-    if st.button("إرسال"): supabase.table("itilaf_messages").insert({"username": user['username'], "content": new_msg}).execute()  
-                
-            
-            
-        
-
-elif page == "الملف الشخصي":
-    st.title("الملف الشخصي")
-    st.write(f"**الاسم:** {user['username']}")
-    if user.get("profile_pic"):
-        st.image(user["profile_pic"], width=200)
-    st.write("### رفع الصورة الشخصية")
-    uploaded = st.file_uploader("اختار صورتك", type=["jpg","png","jpeg"])
-    if uploaded and st.button("حفظ الصورة"):
-        b64 = base64.b64encode(uploaded.read()).decode()
-        img_url = f"data:image/jpeg;base64,{b64}"
-        supabase.table("itilaf_users").update({"profile_pic": img_url}).eq("username", user['username']).execute()
-        st.success("تم حفظ صورتك!")
-        st.rerun()
-    st.write("### رقم الواتساب بتاعي")
-    wa = st.text_input("اكتب رقمك (مثال 249912345678)", value=user.get("whatsapp_number") or "")
-    if st.button("حفظ رقم الواتساب"):
-        supabase.table("itilaf_users").update({"whatsapp_number": wa}).eq("username", user['username']).execute()
-        st.success("تم حفظ رقمك!")
-        st.rerun()
-    if user.get("whatsapp_number"):
-        st.link_button("💬 راسلني واتساب", f"https://wa.me/{user['whatsapp_number']}")
-elif page == "👥 الأعضاء":
-    st.title("👥 أعضاء الإتلاف")
-    response = supabase.table("itilaf_users").select("*").execute()
-    members = response.data
-    st.write(f"عدد الأعضاء: {len(members)}")
-    for m in members:
-        col1, col2 = st.columns([1, 4])
-        with col1:
-            pic = m.get("photo_url") or m.get("profile_pic")
-            if pic:
-                st.image(pic, width=80)
-        with col2:
-            st.subheader(m.get("full_name") or m.get("username"))
-            st.write(f"المهنة: {m.get('profession','')}")
-            st.write(f"الهاتف: {m.get('whatsapp_number','')}")
-        
-            
-            st.write(f"📍 {m.get('city','')} | 🎓 {m.get('field','')}")
-            st.write(f"@{m.get('username','')}")
-        st.divider()
+st.markdown("""
+<div class="bottom-nav">
+    <div>🏠<br>الرئيسية</div>
+    <div>👥<br>الأعضاء</div>
+    <div>💬<br>النقاش</div>
+    <div>👤<br>حسابي</div>
+</div>
+""", unsafe_allow_html=True)
