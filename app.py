@@ -12,10 +12,10 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap');
 * {font-family: 'Cairo', sans-serif; direction: rtl;}
-.stApp {background-color: #E6F7E6;}
+.stApp {background-color: #B2E8B2;}
 header {visibility: hidden;}
 .bravo-header {
-    background: #CDEDCF;
+    background: #2E9E4F;
     border-radius: 0 0 25px 25px;
     padding: 20px 18px 35px 18px;
     color: black;
