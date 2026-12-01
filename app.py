@@ -12,22 +12,27 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap');
 * {font-family: 'Cairo', sans-serif; direction: rtl;}
-.stApp {background-color: #F6F6F8;}
+.stApp {background-color: #E6F7E6;}
 header {visibility: hidden;}
 .bravo-header {
-    background: #1B1B4B;
+    background: #CDEDCF;
     border-radius: 0 0 25px 25px;
     padding: 20px 18px 35px 18px;
-    color: white; margin: -70px -20px 0 -20px;
+    color: black;
 }
-.bravo-header h1 {font-size: 22px !important; font-weight: 800; margin: 0; color: white !important;}
+.bravo-header h1 {font-size: 22px !important; font-weight: 800; margin: 0; color: black !important;}
 .bravo-header p {font-size: 14px; opacity: 0.8; margin: 2px 0 0 0;}
-.avatar {
-    width: 50px; height: 50px; background: white; color: #1B1B4B;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 22px; float: left;
+.logo-img {
+    width: 55px; height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    float: left;
+    background: white;
 }
-.main-card {
+
+    
+    
+
     background: white; border-radius: 20px; padding: 20px;
     margin-top: -20px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center;
 }
