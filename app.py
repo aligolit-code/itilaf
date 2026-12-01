@@ -76,7 +76,7 @@ if st.session_state.user is None:
 user = st.session_state.user
 st.markdown(f"""
 <div class="bravo-header">
-    <div class="avatar">{user[0]}</div>
+    <img class="logo-img" src="https://raw.githubusercontent.com/aligolit-code/itilaf/main/icon-512.png">
     <h1>الائتلاف السوداني للتعليم للجميع</h1>
     <p>منتدى الباحثين</p>
     <p style="font-size:13px; margin-top:8px;">أهلاً، {user} 👋</p>
